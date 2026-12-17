@@ -20,7 +20,8 @@ function flagImg(flag: string, size = 32): string {
   const h = Math.round(size * 0.75);
   return `<img src="https://flagcdn.com/${size}x${h}/${iso}.png" alt="${flag}" style="width:${size}px;height:${h}px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px;display:inline-block;">`;
 }
-const UNSPLASH_KEY = "FIpZxO53Giw_tuvyYxGbgUpNKuF8Fx0--2OK4-eS0Tc";
+const UNSPLASH_KEY = Deno.env.get("UNSPLASH_KEY") ?? "";
+if (!UNSPLASH_KEY) console.warn("UNSPLASH_KEY manquant : les photos seront vides.");
 
 async function getUnsplashPhoto(query: string, fallbackQuery = "travel landscape"): Promise<string> {
   try {
